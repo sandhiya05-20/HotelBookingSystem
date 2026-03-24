@@ -2,29 +2,28 @@ public class HotelBookingApp {
 
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Hotel Booking Management System");
-        System.out.println("Version 1.0\n");
+        System.out.println("Welcome to Hotel Booking Management System\n");
 
-        // Create room objects (Polymorphism)
+        // Room objects
         Room r1 = new SingleRoom();
         Room r2 = new DoubleRoom();
         Room r3 = new SuiteRoom();
 
-        // Availability (simple variables)
-        int singleAvailable = 5;
-        int doubleAvailable = 3;
-        int suiteAvailable = 2;
+        // Inventory
+        RoomInventory inventory = new RoomInventory();
 
-        // Display details
+        // Display room details
         System.out.println("---- Room Details ----");
-
         r1.displayDetails();
-        System.out.println("Available: " + singleAvailable + "\n");
+        System.out.println();
 
         r2.displayDetails();
-        System.out.println("Available: " + doubleAvailable + "\n");
+        System.out.println();
 
         r3.displayDetails();
-        System.out.println("Available: " + suiteAvailable + "\n");
+        System.out.println();
+
+        // Display centralized inventory
+        inventory.displayInventory();
     }
 }
