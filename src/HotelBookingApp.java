@@ -2,29 +2,23 @@ public class HotelBookingApp {
 
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Hotel Booking System\n");
-
         RoomInventory inventory = new RoomInventory();
-
         BookingService bookingService = new BookingService();
+        BookingHistory history = new BookingHistory();
 
-        // Reservation
+        // Reservations
         Reservation r1 = new Reservation("Sandhiya", "Single Room");
+        Reservation r2 = new Reservation("Anu", "Double Room");
 
         // Booking
-        String reservationId = bookingService.confirmBooking(r1, inventory);
+        bookingService.confirmBooking(r1, inventory, history);
+        bookingService.confirmBooking(r2, inventory, history);
 
-        // Add-on services
-        AddOnServiceManager manager = new AddOnServiceManager();
+        // Show history
+        history.displayHistory();
 
-        manager.addService(reservationId, new AddOnService("Breakfast", 200));
-        manager.addService(reservationId, new AddOnService("WiFi", 100));
-
-        manager.displayServices(reservationId);
-
-        double total = manager.calculateTotalCost(reservationId);
-        System.out.println("Total Add-On Cost: " + total);
-
-        inventory.displayInventory();
+        // Report
+        BookingReportService report = new BookingReportService();
+        report.generateReport(history.getAllBookings());
     }
 }
