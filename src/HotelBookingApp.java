@@ -2,14 +2,22 @@ public class HotelBookingApp {
 
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Hotel Booking Management System\n");
+        System.out.println("Welcome to Hotel Booking System\n");
 
-        RoomInventory inventory = new RoomInventory();
+        // Booking Queue
+        BookingQueue bookingQueue = new BookingQueue();
 
-        // Search service
-        RoomSearchService searchService = new RoomSearchService();
+        // Create requests
+        Reservation r1 = new Reservation("Sandhiya", "Single Room");
+        Reservation r2 = new Reservation("Anu", "Double Room");
+        Reservation r3 = new Reservation("Rahul", "Suite Room");
 
-        // Perform search
-        searchService.searchAvailableRooms(inventory);
+        // Add to queue (FIFO)
+        bookingQueue.addRequest(r1);
+        bookingQueue.addRequest(r2);
+        bookingQueue.addRequest(r3);
+
+        // Display queue
+        bookingQueue.viewRequests();
     }
 }
